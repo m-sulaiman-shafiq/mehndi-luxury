@@ -42,6 +42,10 @@ export async function POST() {
     }
 
     const payment = result.data;
+    console.log(
+      'FULL SAFEPAY PAYMENT RESPONSE:',
+      JSON.stringify(payment, null, 2),
+    );
     const capture = payment.capture;
 
     // Verify every important payment detail.
