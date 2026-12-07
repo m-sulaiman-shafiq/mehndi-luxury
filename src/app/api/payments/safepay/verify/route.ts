@@ -45,6 +45,15 @@ export async function POST() {
     const capture = payment.capture;
 
     // Verify every important payment detail.
+    console.log('Safepay verification diagnostic:', {
+      token: payment.token,
+      tracker: payment.tracker,
+      state: payment.state,
+      metadataOrderId: payment.metadata?.order_id,
+      captureKind: capture?.kind,
+      captureTotals: capture?.totals,
+    });
+
     if (
       payment.token !== tracker ||
       payment.state !== 'TRACKER_ENDED' ||
